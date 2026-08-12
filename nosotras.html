@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotras | ARTEMIS</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome & Estilos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                
+                <span>ARTEMIS</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="disenos.html">Diseños</a>
+                <a href="nosotras.html" class="active">Sobre Nosotras</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cuenta.html" class="account-btn" title="Mi Cuenta"><i class="fa-solid fa-user"></i></a>
+                
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CABECERA HERO DE LA PÁGINA -->
+    <section class="about-hero">
+        <span class="tagline">NUESTRA HISTORIA & PROPÓSITO</span>
+        <h1>Inspiradas en la Protección,<br>Diseñadas para la Elegancia</h1>
+        <p class="hero-subtitle">Redefiniendo la tranquilidad personal a través de la alta joyería tecnológica.</p>
+    </section>
+
+    <!-- HISTORIA Y MISIÓN -->
+    <section class="about-story-section">
+        <div class="story-container">
+            <div class="story-img-wrapper">
+                <div class="glow-gold"></div>
+                <img src="artemis.png" alt="Artemis Diosa de la Protección">
+            </div>
+            <div class="story-content">
+                <span class="sub-tag">EL ORIGEN</span>
+                <h2>Elegancia que cuida de ti</h2>
+                <p>ARTEMIS nace de la necesidad de fusionar la joyería fina con tecnología de vanguardia para la seguridad personal. Inspiradas en la diosa de la protección, creamos piezas discretas que empoderan a quienes las llevan.</p>
+                <blockquote class="about-quote">
+                    "La verdadera seguridad no debe comprometer tu estilo; debe acompañarlo de manera invisible."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILARES DE LA MARCA (GRID 3 COLUMNAS) -->
+    <section class="pillars-section">
+        <div class="pillars-header">
+            <h2>Nuestros Pilares</h2>
+            <p>La combinación perfecta entre sofisticación y vanguardia técnica.</p>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
+                <h3>Joyería con Propósito</h3>
+                <p>Diseños sofisticados de alta gama que ocultan tecnología de comunicación rápida, discreta y segura.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-heart-shield"></i></div>
+                <h3>Red de Apoyo</h3>
+                <p>Vinculación instantánea con tus contactos clave e integración de alertas en situaciones imprevistas.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>Innovación Discreta</h3>
+                <p>Módulos SOS diminutos integrados armónicamente en piezas versátiles para uso diario.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER GLOBAL -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2 class="footer-logo">ARTEMIS</h2>
+                <p>Diseños inteligentes que combinan elegancia, innovación y tranquilidad en cada paso.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explora</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="disenos.html">Diseños</a></li>
+                    <li><a href="nosotras.html">Sobre Nosotras</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p class="contact-item"><i class="fa-regular fa-envelope"></i> contacto@artemis.com</p>
+                <p class="contact-item"><i class="fa-solid fa-location-dot"></i> Salamanca, Guanajuato</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ARTEMIS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CARRITO LATERAL -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Tu Carrito (<span id="cartCountHeader">0</span>)</h3>
+            <button class="close-cart-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+            <p class="empty-cart-msg">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <strong id="cartTotalAmount">$0 MXN</strong>
+            </div>
+            <a href="checkout.html" class="btn-primary checkout-btn">Proceder al Pago</a>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
