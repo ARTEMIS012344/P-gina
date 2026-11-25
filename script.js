@@ -3,10 +3,8 @@
 // ==================================================
 let cart = JSON.parse(localStorage.getItem('artemis_cart')) || [];
 
-// Formateador estándar de moneda MXN
 const formatCurrency = (amount) => `$${amount.toLocaleString('es-MX')} MXN`;
 
-// Estado inicial del personalizador
 let currentSelection = {
     shape: 'Redondo',
     basePrice: 2615,
@@ -19,12 +17,10 @@ let currentSelection = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Inicialización general
     updateCartUI();
     generateAlphabet();
     updateTotalCalculator();
 
-    // Listener para abrir/cerrar carrito desde la Navbar
     const cartBtn = document.querySelector('.cart-btn');
     if (cartBtn) {
         cartBtn.addEventListener('click', (e) => {
@@ -33,9 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --------------------------------------------------
-    // SIMULADOR DE ALERTA SOS
-    // --------------------------------------------------
+    // Simulador de alerta SOS
     let clicks = 3;
     let timer = null;
 
@@ -49,21 +43,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             clicks--;
             clicksLeftDisplay.textContent = clicks > 0 ? clicks : '✓';
-
             clearTimeout(timer);
 
             if (clicks === 0) {
                 triggerSOSAlert();
             } else {
-                // Solo programa reseteo si aún faltan clics
                 timer = setTimeout(resetSimulator, 2500);
             }
         });
     }
 
     function triggerSOSAlert() {
-        clearTimeout(timer); // Asegura cancelar cualquier temporizador previo
-
+        clearTimeout(timer);
         statusIndicator.innerHTML = `
             <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.5rem; color: #ff4d4d; margin-bottom: 10px;"></i>
             <h3 style="color: #ff4d4d; margin: 0 0 5px 0;">¡ALERTA SOS ACTIVADA!</h3>
@@ -71,8 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         sosTrigger.style.borderColor = '#ff4d4d';
         sosTrigger.style.boxShadow = '0 0 30px rgba(255, 77, 77, 0.6)';
-
-        // Mantiene la alerta 5 segundos antes de reiniciar
         timer = setTimeout(resetSimulator, 5000);
     }
 
@@ -92,9 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --------------------------------------------------
-    // GESTIÓN DE CONTACTOS SOS (cuenta.html)
-    // --------------------------------------------------
+    // Gestión de contactos SOS
     const contactForm = document.getElementById('addContactForm');
     const contactsList = document.getElementById('contactsList');
 
@@ -102,8 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = document.getElementById('contactName').value;
-            const phone = document.getElementById('contactPhone').value;
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
             const relation = document.getElementById('contactRelation').value;
 
             const newContact = document.createElement('div');
@@ -113,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <strong>${name}</strong>
                     <span><i class="fa-solid fa-phone"></i> +52 ${phone} • <em>${relation}</em></span>
                 </div>
-                <button class="delete-btn" title="Eliminar contacto" onclick="deleteContact(this)">
+                <button type="button" class="delete-btn" title="Eliminar contacto" onclick="deleteContact(this)">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             `;
@@ -123,9 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --------------------------------------------------
-    // PÁGINA CHECKOUT (checkout.html)
-    // --------------------------------------------------
+    // Checkout
     const checkoutItemsList = document.getElementById('checkoutItemsList');
     if (checkoutItemsList) {
         renderCheckoutSummary();
@@ -135,10 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             checkoutForm.addEventListener('submit', (e) => {
                 e.preventDefault();
 
-                if (cart.length === 0) {
-                    alert('Tu carrito está vacío.');
-                    return;
-                }
+                if (cart.length === 0) return;
 
                 const orderNum = '#ART-' + Math.floor(10000 + Math.random() * 90000);
                 const orderNumElement = document.getElementById('orderNumber');
@@ -147,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const confirmModal = document.getElementById('confirmModal');
                 if (confirmModal) confirmModal.classList.add('active');
 
-                // Vaciar Carrito
                 localStorage.removeItem('artemis_cart');
                 cart = [];
                 updateCartUI();
@@ -157,17 +138,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 2. LÓGICA DEL PERSONALIZADOR (disenos.html)
+// 2. PERSONALIZADOR DE DIJES
 // ==========================================
-
 function generateAlphabet() {
     const alphabetGrid = document.getElementById('alphabetGrid');
     if (!alphabetGrid) return;
 
     alphabetGrid.innerHTML = '';
-    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-    letters.forEach(letter => {
+    letters.forEach((letter) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `letter-btn ${letter === currentSelection.letter ? 'active' : ''}`;
@@ -182,7 +162,7 @@ function selectPendant(shape, img, price, element) {
     currentSelection.img = img;
     currentSelection.basePrice = price;
 
-    document.querySelectorAll('.pendant-btn').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pendant-btn').forEach((el) => el.classList.remove('active'));
     if (element) element.classList.add('active');
 
     const mainImg = document.getElementById('mainPendantImg');
@@ -200,7 +180,7 @@ function selectPendant(shape, img, price, element) {
 function selectLetterColor(colorName, className, element) {
     currentSelection.letterColor = colorName;
 
-    document.querySelectorAll('.color-circle').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.color-circle').forEach((el) => el.classList.remove('active'));
     if (element) element.classList.add('active');
 
     const overlay = document.getElementById('engravingPreview');
@@ -213,7 +193,7 @@ function selectLetterColor(colorName, className, element) {
 function selectLetter(letter, element) {
     currentSelection.letter = letter;
 
-    document.querySelectorAll('.letter-btn').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.letter-btn').forEach((el) => el.classList.remove('active'));
     if (element) element.classList.add('active');
 
     const overlay = document.getElementById('engravingPreview');
@@ -228,10 +208,9 @@ function updateAddonOption() {
     if (!select) return;
 
     const selectedOption = select.options[select.selectedIndex];
-    
     currentSelection.addon = select.value;
     currentSelection.addonName = selectedOption.text.split('(+')[0].trim();
-    currentSelection.addonPrice = parseInt(selectedOption.getAttribute('data-price')) || 0;
+    currentSelection.addonPrice = parseInt(selectedOption.getAttribute('data-price'), 10) || 0;
 
     const newImg = selectedOption.getAttribute('data-img');
     const addonImg = document.getElementById('addonImage');
@@ -239,11 +218,10 @@ function updateAddonOption() {
 
     const addonSummary = document.getElementById('addonSummary');
     if (addonSummary) {
-        if (select.value === 'none') {
-            addonSummary.textContent = "Modo de uso: Ninguno";
-        } else {
-            addonSummary.textContent = `Modo de uso: ${currentSelection.addonName} (+ ${formatCurrency(currentSelection.addonPrice)})`;
-        }
+        addonSummary.textContent =
+            select.value === 'none'
+                ? 'Modo de uso: Ninguno'
+                : `Modo de uso: ${currentSelection.addonName} (+ ${formatCurrency(currentSelection.addonPrice)})`;
     }
 
     updateTotalCalculator();
@@ -258,12 +236,11 @@ function updateTotalCalculator() {
 }
 
 // ==========================================
-// 3. LÓGICA DEL CARRITO Y CHECKOUT
+// 3. CARRITO Y CHECKOUT
 // ==========================================
-
 function addCustomToCart() {
     const totalUnit = currentSelection.basePrice + currentSelection.addonPrice;
-    
+
     const item = {
         id: Date.now(),
         title: `Dije ${currentSelection.shape} ARTEMIS`,
@@ -283,8 +260,8 @@ function addCustomToCart() {
 }
 
 function removeFromCart(id, index) {
-    if (id !== undefined && id !== 'undefined' && cart.some(item => String(item.id) === String(id))) {
-        cart = cart.filter(item => String(item.id) !== String(id));
+    if (id !== undefined && id !== 'undefined' && cart.some((item) => String(item.id) === String(id))) {
+        cart = cart.filter((item) => String(item.id) !== String(id));
     } else if (index !== undefined && index >= 0 && index < cart.length) {
         cart.splice(index, 1);
     } else {
@@ -309,7 +286,7 @@ function renderCart() {
     const cartTotalElement = document.getElementById('cartTotalAmount');
 
     const totalCount = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
-    cartCountElements.forEach(el => {
+    cartCountElements.forEach((el) => {
         if (el) el.textContent = totalCount;
     });
 
@@ -322,9 +299,10 @@ function renderCart() {
                 <p>Tu carrito está vacío</p>
             </div>
         `;
-        if (cartTotalElement) cartTotalElement.textContent = "$0 MXN";
+        if (cartTotalElement) cartTotalElement.textContent = '$0 MXN';
         return;
-    } 
+    }
+
     cartItemsContainer.innerHTML = '';
     let grandTotal = 0;
 
@@ -367,37 +345,32 @@ function renderCheckoutSummary() {
     const checkoutItemsList = document.getElementById('checkoutItemsList');
     const summarySubtotal = document.getElementById('summarySubtotal');
     const summaryTotal = document.getElementById('summaryTotal');
-    const checkoutTotalElement = document.getElementById('checkoutTotal');
-    
+
     if (!checkoutItemsList) return;
 
     if (cart.length === 0) {
-        checkoutItemsList.innerHTML = '<p class="empty-msg">No hay productos en el pedido.</p>';
+        checkoutItemsList.innerHTML = '<p class="checkout-item-meta">No hay productos en el pedido.</p>';
         if (summarySubtotal) summarySubtotal.textContent = '$0 MXN';
         if (summaryTotal) summaryTotal.textContent = '$0 MXN';
-        if (checkoutTotalElement) checkoutTotalElement.textContent = '$0 MXN';
         return;
     }
 
     checkoutItemsList.innerHTML = '';
     let grandTotal = 0;
 
-    cart.forEach(item => {
+    cart.forEach((item) => {
         const itemPrice = item.price || 0;
         const itemQty = item.quantity || 1;
         grandTotal += itemPrice * itemQty;
 
-        const formattedPrice = formatCurrency(itemPrice);
-
         const itemRow = document.createElement('div');
-        itemRow.className = 'checkout-item';
-        itemRow.style.cssText = "display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem;";
+        itemRow.className = 'checkout-item-row';
         itemRow.innerHTML = `
-            <div class="checkout-item-info">
+            <div>
                 <strong>${item.title || 'Dije ARTEMIS'}</strong><br>
-                <small style="color:#a0a0ab;">Inicial: ${item.letter || '-'} (${item.letterColor || 'Dorado'}) | Acc: ${item.addonName || 'Ninguno'}</small>
+                <small class="checkout-item-meta">Inicial: ${item.letter || '-'} (${item.letterColor || 'Dorado'}) | Acc: ${item.addonName || 'Ninguno'}</small>
             </div>
-            <span>${formattedPrice}</span>
+            <span>${formatCurrency(itemPrice)}</span>
         `;
         checkoutItemsList.appendChild(itemRow);
     });
@@ -405,7 +378,6 @@ function renderCheckoutSummary() {
     const finalPrice = formatCurrency(grandTotal);
     if (summarySubtotal) summarySubtotal.textContent = finalPrice;
     if (summaryTotal) summaryTotal.textContent = finalPrice;
-    if (checkoutTotalElement) checkoutTotalElement.textContent = finalPrice;
 }
 
 function getCartDrawer() {
@@ -433,10 +405,26 @@ function closeCart() {
     if (cartOverlay) cartOverlay.classList.remove('open');
 }
 
-// ==========================================
-// 4. FUNCIONES AUXILIARES (CUENTA / PANELES)
-// ==========================================
+function togglePaymentUI(type) {
+    const cardBlock = document.getElementById('cardDetailsBlock');
+    const optCard = document.getElementById('optCard');
+    const optPaypal = document.getElementById('optPaypal');
+    if (!cardBlock || !optCard || !optPaypal) return;
 
+    if (type === 'paypal') {
+        cardBlock.style.display = 'none';
+        optPaypal.classList.add('active');
+        optCard.classList.remove('active');
+    } else {
+        cardBlock.style.display = 'grid';
+        optCard.classList.add('active');
+        optPaypal.classList.remove('active');
+    }
+}
+
+// ==========================================
+// 4. FUNCIONES DE CUENTA Y PANELES
+// ==========================================
 function deleteContact(button) {
     const item = button.closest('.contact-item');
     if (item) item.remove();
@@ -445,25 +433,28 @@ function deleteContact(button) {
 function switchTab(event, tabId) {
     const buttons = document.querySelectorAll('.tab-btn');
     const panes = document.querySelectorAll('.tab-pane');
-    
-    buttons.forEach(btn => btn.classList.remove('active'));
-    panes.forEach(pane => pane.classList.remove('active'));
-    
+
+    buttons.forEach((btn) => btn.classList.remove('active'));
+    panes.forEach((pane) => pane.classList.remove('active'));
+
     event.currentTarget.classList.add('active');
     const targetPane = document.getElementById(tabId);
     if (targetPane) targetPane.classList.add('active');
 }
 
 function pingDevice() {
-    alert('Enviando señal de prueba a tu dije ARTEMIS... Sonará un breve pitido de confirmación.');
+    const statusEl = document.getElementById('devicePingStatus');
+    if (statusEl) {
+        statusEl.textContent = 'Señal enviada al dije ARTEMIS. Confirmación sonora activa.';
+    }
 }
 
 function switchAuthTab(event, formId) {
     const tabs = document.querySelectorAll('.auth-tab-btn');
     const forms = document.querySelectorAll('.auth-form');
 
-    tabs.forEach(tab => tab.classList.remove('active'));
-    forms.forEach(form => form.classList.remove('active'));
+    tabs.forEach((tab) => tab.classList.remove('active'));
+    forms.forEach((form) => form.classList.remove('active'));
 
     event.currentTarget.classList.add('active');
     const targetForm = document.getElementById(formId);
@@ -473,42 +464,55 @@ function switchAuthTab(event, formId) {
 function togglePasswordVisibility(inputId, icon) {
     const input = document.getElementById(inputId);
     if (!input) return;
-    if (input.type === "password") {
-        input.type = "text";
-        icon.classList.replace("fa-eye-slash", "fa-eye");
+
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
     } else {
-        input.type = "password";
-        icon.classList.replace("fa-eye", "fa-eye-slash");
+        input.type = 'password';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
     }
 }
 
 function handleSuccessfulLogin() {
-    alert('¡Bienvenido de nuevo!');
-    // Ocultar la sección de autenticación
     document.querySelector('.auth-container').style.display = 'none';
-    // Mostrar el panel de control de Mi Cuenta
     document.querySelector('.account-section').style.display = 'block';
 }
 
 function handleSuccessfulRegister() {
-    alert('Cuenta creada correctamente.');
-    // Ocultar la sección de autenticación
     document.querySelector('.auth-container').style.display = 'none';
-    // Mostrar el panel de control de Mi Cuenta
     document.querySelector('.account-section').style.display = 'block';
 }
 
 function handleLogout() {
-    // 1. Ocultar el panel de control de Mi Cuenta
     document.querySelector('.account-section').style.display = 'none';
-    
-    // 2. Volver a mostrar el contenedor de autenticación (Login/Registro)
     document.querySelector('.auth-container').style.display = 'block';
-    
-    // Opcional: Limpiar los campos de los formularios o restablecer al tab de login
     document.getElementById('loginForm').reset();
     document.getElementById('registerForm').reset();
-    
-    // Opcional: Notificar al usuario
-    // alert('Has cerrado sesión correctamente.');
+}
+
+// Menú hamburguesa para celular
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        const icon = menuToggle.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+    });
 }

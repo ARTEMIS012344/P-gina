@@ -16,21 +16,30 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <i class="fa-solid fa-shield-halved"></i>
                 <span>ARTEMIS</span>
             </a>
-            <nav class="nav-links">
+    
+            <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
                 <a href="disenos.html">Diseños</a>
                 <a href="nosotras.html">Sobre Nosotras</a>
             </nav>
+    
             <div class="nav-actions">
+                <a href="cuenta.html" class="account-btn" title="Mi Cuenta">
+                    <i class="fa-solid fa-user"></i>
+                </a>
                 
+                <button type="button" class="cart-btn" onclick="openCart()" title="Ver Carrito">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </button> 
+                <button type="button" class="menu-toggle-btn" id="menuToggle" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
-
 
 <!-- CONTENEDOR DE AUTENTICACIÓN (LOGIN / REGISTRO) -->
 <div class="auth-container glass-card">

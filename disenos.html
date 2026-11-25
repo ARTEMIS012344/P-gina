@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diseños ARTEMIS | Joyería SOS</title>
-    
-    <!-- Fuentes Luxuriosas -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,163 +13,178 @@
 </head>
 <body class="dark-theme">
 
-    <!-- HEADER / NAVBAR -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">ARTEMIS</a>
-            <nav class="nav-links">
+            <a href="index.html" class="logo">
+                <span>ARTEMIS</span>
+            </a>
+    
+            <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
-                <a href="disenos.html" class="active">Diseños</a>
+                <a href="disenos.html">Diseños</a>
                 <a href="nosotras.html">Sobre Nosotras</a>
             </nav>
+    
             <div class="nav-actions">
-                <a href="cuenta.html" class="account-btn"><i class="fa-solid fa-user"></i></a>
-                <button onclick="openCart()" title="Ver Carrito">
+                <a href="cuenta.html" class="account-btn" title="Mi Cuenta">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                
+                <button type="button" class="cart-btn" onclick="openCart()" title="Ver Carrito">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span class="cart-count" id="cartBadge">0</span>
+                </button> 
+                <button type="button" class="menu-toggle-btn" id="menuToggle" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
-
-    <!-- PERSONALIZADOR -->
-    <main class="customizer-section">
-        <div class="section-title">
-            <span class="gold-subtitle">EXCLUSIVIDAD & PROTECCIÓN</span>
-            <h2>Personaliza tu Dije ARTEMIS</h2>
-        </div>
-
-        <div class="customizer-layout">
-            
-           <!-- PANEL IZQUIERDO: VISTA PREVIA -->
-           <div class="preview-card glass-panel">
-            <span class="badge-tag">Edición Elegancia</span>
-            
-            <div class="preview-viewport">
-                <img id="mainPendantImg" src="redondo.png" alt="Dije ARTEMIS">
-                <div class="engraving-layer gold-text" id="engravingPreview">D</div>
+    <main>
+        <section class="customizer-section">
+            <div class="section-title">
+                <span class="gold-subtitle">EXCLUSIVIDAD & PROTECCIÓN</span>
+                <h2>Personaliza tu Dije ARTEMIS</h2>
             </div>
 
-            <div class="spec-badges">
-                <span id="specShape"><i class="fa-solid fa-shapes"></i> Redondo</span>
-                <span id="specLetter"><i class="fa-solid fa-font"></i> Letra: D</span>
-                <span id="specColor"><i class="fa-solid fa-paint-brush"></i> Grabado: Dorado</span>
-            </div>
+            <div class="customizer-layout">
+                <article class="customizer-preview glass-panel">
+                    <span class="badge-tag">Edición Elegancia</span>
 
-            <div class="preview-info">
-                <h3 id="customTitle">Dije Redondo ARTEMIS</h3>
-                <p id="addonSummary">Modo de uso: Ninguno</p>
-                <div class="custom-price" id="customPrice">$2,615 MXN</div>
-            </div>
-        </div>
-
-        <!-- PANEL DERECHO: CONTROLES -->
-        <div class="controls-card glass-panel">
-
-            <!-- PANEL DERECHO: CONTROLES -->
-            <div class="controls-card glass-panel">
-                
-                <!-- 1. SELECCIÓN DE DIJE -->
-                <div class="step-group">
-                    <label class="step-label">1. Selecciona tu Dije (Incluye Grabado Básico)</label>
-                    <div class="pendant-grid">
-                        <button type="button" class="pendant-btn active" onclick="selectPendant('Redondo', 'redondo.png', 2615, this)">
-                            <i class="fa-solid fa-circle"></i>
-                            <span class="p-name">Redondo</span>
-                            <span class="p-price">$2,615 MXN</span>
-                        </button>
-
-                        <button type="button" class="pendant-btn" onclick="selectPendant('Corazón', 'corazon.png', 2699, this)">
-                            <i class="fa-solid fa-heart"></i>
-                            <span class="p-name">Corazón</span>
-                            <span class="p-price">$2,699 MXN</span>
-                        </button>
-
-                        <button type="button" class="pendant-btn" onclick="selectPendant('Gota', 'gota.png', 2680, this)">
-                            <i class="fa-solid fa-droplet"></i>
-                            <span class="p-name">Gota</span>
-                            <span class="p-price">$2,680 MXN</span>
-                        </button>
+                    <div class="preview-viewport">
+                        <img id="mainPendantImg" src="redondo.png" alt="Dije ARTEMIS">
+                        <div class="engraving-layer gold-text" id="engravingPreview">D</div>
                     </div>
-                </div>
 
-                <!-- 2. COLOR DE GRABADO -->
-                <div class="step-group">
-                    <label class="step-label">2. Selecciona el Color del Grabado</label>
-                    <div class="color-picker-row">
-                        <button type="button" class="color-circle active c-gold" title="Dorado" onclick="selectLetterColor('Dorado', 'gold-text', this)"></button>
-                        <button type="button" class="color-circle c-silver" title="Plata" onclick="selectLetterColor('Plata', 'silver-text', this)"></button>
-                        <button type="button" class="color-circle c-black" title="Negro" onclick="selectLetterColor('Negro', 'black-text', this)"></button>
-                        <button type="button" class="color-circle c-white" title="Blanco" onclick="selectLetterColor('Blanco', 'white-text', this)"></button>
+                    <div class="spec-badges">
+                        <span id="specShape"><i class="fa-solid fa-shapes"></i> Redondo</span>
+                        <span id="specLetter"><i class="fa-solid fa-font"></i> Letra: D</span>
+                        <span id="specColor"><i class="fa-solid fa-paint-brush"></i> Grabado: Dorado</span>
                     </div>
-                </div>
 
-                <!-- 3. SELECCIÓN DE LETRA -->
-                <div class="step-group">
-                    <label class="step-label">3. Personaliza con tu Inicial</label>
-                    <div class="alphabet-grid" id="alphabetGrid"></div>
-                </div>
-
-                <!-- 4. MODO DE USO -->
-                <div class="step-group addon-box">
-                    <div class="addon-header">
-                        <label class="step-label">4. Modo de Uso / Adaptador Adicional</label>
-                        <span class="optional-tag">Opcional (+ $150 MXN)</span>
+                    <div class="preview-info">
+                        <h3 id="customTitle">Dije Redondo ARTEMIS</h3>
+                        <p id="addonSummary">Modo de uso: Ninguno</p>
+                        <div class="custom-price" id="customPrice">$2,615 MXN</div>
                     </div>
-                    
-                    <div class="addon-content">
-                        <div class="addon-preview-frame">
-                            <img id="addonImage" src="redondo.png" alt="Accesorios">
-                        </div>
-                        <div class="addon-select-wrapper">
-                            <p>Elige el accesorio adicional para tu dije:</p>
-                            <select id="addonSelect" class="styled-select" onchange="updateAddonOption()">
-                                <option value="none" data-price="0" data-img="redondo.png">Sin modo de uso adicional (Solo Dije)</option>
-                                <option value="Collar" data-price="150" data-img="collar.png">Cadena para Collar (+ $150 MXN)</option>
-                                <option value="Pulsera" data-price="150" data-img="pulsera.png">Adaptador para Pulsera (+ $150 MXN)</option>
-                                <option value="Llavero" data-price="150" data-img="llavero.png">Mosquetón Llavero (+ $150 MXN)</option>
-                               
-                            </select>
+                </article>
+
+                <article class="controls-card glass-panel">
+                    <div class="step-group">
+                        <span class="step-label">1. Selecciona tu Dije (Incluye Grabado Básico)</span>
+                        <div class="pendant-grid">
+                            <button type="button" class="pendant-btn active" onclick="selectPendant('Redondo', 'redondo.png', 2615, this)">
+                                <i class="fa-solid fa-circle"></i>
+                                <span class="p-name">Redondo</span>
+                                <span class="p-price">$2,615 MXN</span>
+                            </button>
+
+                            <button type="button" class="pendant-btn" onclick="selectPendant('Corazón', 'corazon.png', 2699, this)">
+                                <i class="fa-solid fa-heart"></i>
+                                <span class="p-name">Corazón</span>
+                                <span class="p-price">$2,699 MXN</span>
+                            </button>
+
+                            <button type="button" class="pendant-btn" onclick="selectPendant('Gota', 'gota.png', 2680, this)">
+                                <i class="fa-solid fa-droplet"></i>
+                                <span class="p-name">Gota</span>
+                                <span class="p-price">$2,680 MXN</span>
+                            </button>
                         </div>
                     </div>
-                </div>
 
-                <button class="add-to-cart-btn" onclick="addCustomToCart()">
-                    <i class="fa-solid fa-cart-plus"></i> AGREGAR SELECCIÓN AL CARRITO
-                </button>
+                    <div class="step-group">
+                        <span class="step-label">2. Selecciona el Color del Grabado</span>
+                        <div class="color-picker-row">
+                            <button type="button" class="color-circle active c-gold" title="Dorado" onclick="selectLetterColor('Dorado', 'gold-text', this)"></button>
+                            <button type="button" class="color-circle c-silver" title="Plata" onclick="selectLetterColor('Plata', 'silver-text', this)"></button>
+                            <button type="button" class="color-circle c-black" title="Negro" onclick="selectLetterColor('Negro', 'black-text', this)"></button>
+                            <button type="button" class="color-circle c-white" title="Blanco" onclick="selectLetterColor('Blanco', 'white-text', this)"></button>
+                        </div>
+                    </div>
+
+                    <div class="step-group">
+                        <span class="step-label">3. Personaliza con tu Inicial</span>
+                        <div class="alphabet-grid" id="alphabetGrid"></div>
+                    </div>
+
+                    <div class="step-group addon-box">
+                        <div class="addon-header">
+                            <label for="addonSelect" class="step-label">4. Modo de Uso / Adaptador Adicional</label>
+                            <span class="optional-tag">Opcional (+ $150 MXN)</span>
+                        </div>
+
+                        <div class="addon-content">
+                            <div class="addon-preview-frame">
+                                <img id="addonImage" src="redondo.png" alt="Accesorios">
+                            </div>
+                            <div class="addon-select-wrapper">
+                                <p>Elige el accesorio adicional para tu dije:</p>
+                                <select id="addonSelect" class="styled-select" onchange="updateAddonOption()">
+                                    <option value="none" data-price="0" data-img="redondo.png">Sin modo de uso adicional (Solo Dije)</option>
+                                    <option value="Collar" data-price="150" data-img="collar.png">Cadena para Collar (+ $150 MXN)</option>
+                                    <option value="Pulsera" data-price="150" data-img="pulsera.png">Adaptador para Pulsera (+ $150 MXN)</option>
+                                    <option value="Llavero" data-price="150" data-img="llavero.png">Mosquetón Llavero (+ $150 MXN)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn" onclick="addCustomToCart()">
+                        <i class="fa-solid fa-cart-plus"></i> AGREGAR SELECCIÓN AL CARRITO
+                    </button>
+                </article>
             </div>
-        </div>
+        </section>
     </main>
 
-
-
-
-<!-- OVERLAY PARA CERRAR HACIENDO CLIC AFUERA -->
-<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-
-<!-- BARRA LATERAL DEL CARRITO -->
-<aside class="cart-sidebar" id="cartSidebar">
-    <div class="cart-sidebar-header">
-        <h3><i class="fa-solid fa-bag-shopping"></i> Tu Carrito (<span id="cartCountHeader">0</span>)</h3>
-        <button class="close-cart-btn" onclick="closeCart()">&times;</button>
-    </div>
-
-    <!-- AQUÍ SE IMPRIMEN DINÁMICAMENTE LOS PRODUCTOS -->
-    <div class="cart-sidebar-body" id="cartItemsContainer">
-        <!-- Generado mediante JavaScript -->
-    </div>
-
-    <div class="cart-sidebar-footer">
-        <div class="cart-total-row">
-            <span>Total:</span>
-            <strong id="cartTotalAmount">$0 MXN</strong>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2 class="footer-logo">ARTEMIS</h2>
+                <p>Diseños inteligentes que combinan elegancia, innovación y tranquilidad en cada paso.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explora</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="disenos.html">Diseños</a></li>
+                    <li><a href="nosotras.html">Sobre Nosotras</a></li>
+                    <li><a href="cuenta.html">Mi cuenta</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p class="contact-item"><i class="fa-regular fa-envelope"></i> contacto@artemis.com</p>
+                <p class="contact-item"><i class="fa-solid fa-location-dot"></i> Salamanca, Guanajuato</p>
+            </div>
         </div>
-        <button class="btn-primary btn-gold btn-block" onclick="window.location.href='checkout.html'">
-            Proceder al Pago
-        </button>
-    </div>
-</aside>
+        <div class="footer-bottom">
+            <p>© 2026 ARTEMIS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 
-<script src="script.js"></script>
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-sidebar-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Tu Carrito (<span id="cartCountHeader">0</span>)</h3>
+            <button type="button" class="close-cart-btn" onclick="closeCart()">&times;</button>
+        </div>
+
+        <div class="cart-sidebar-body" id="cartItemsContainer"></div>
+
+        <div class="cart-sidebar-footer">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <strong id="cartTotalAmount">$0 MXN</strong>
+            </div>
+            <a href="checkout.html" class="btn-primary btn-gold btn-block checkout-btn">
+                Proceder al Pago
+            </a>
+        </div>
+    </aside>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
