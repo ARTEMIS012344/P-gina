@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARTEMIS | Mi Cuenta</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,28 +13,18 @@
 </head>
 <body>
 
-    <!-- NAV BAR -->
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
+              
                 <span>ARTEMIS</span>
             </a>
-    
             <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
                 <a href="disenos.html">Diseños</a>
                 <a href="nosotras.html">Sobre Nosotras</a>
             </nav>
-    
             <div class="nav-actions">
-                <a href="cuenta.html" class="account-btn" title="Mi Cuenta">
-                    <i class="fa-solid fa-user"></i>
-                </a>
-                
-                <button type="button" class="cart-btn" onclick="openCart()" title="Ver Carrito">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="cart-count" id="cartBadge">0</span>
-                </button> 
                 <button type="button" class="menu-toggle-btn" id="menuToggle" aria-label="Abrir menú">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -41,252 +32,386 @@
         </div>
     </header>
 
-<!-- CONTENEDOR DE AUTENTICACIÓN (LOGIN / REGISTRO) -->
-<div class="auth-container glass-card">
-    
-    <!-- Pestañas Superiores -->
-    <div class="auth-tabs">
-        <button class="auth-tab-btn active" onclick="switchAuthTab(event, 'loginForm')">INICIO DE SESIÓN</button>
-        <button class="auth-tab-btn" onclick="switchAuthTab(event, 'registerForm')">CREAR CUENTA</button>
+    <main>
+        <!-- AUTENTICACIÓN (LOGIN / REGISTRO) -->
+        <section class="auth-container glass-card" aria-label="Autenticación de usuario">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" onclick="switchAuthTab(event, 'loginForm')">INICIO DE SESIÓN</button>
+                <button type="button" class="auth-tab-btn" onclick="switchAuthTab(event, 'registerForm')">CREAR CUENTA</button>
+            </div>
+
+            <div id="authFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+            <!-- LOGIN -->
+            <form id="loginForm" class="auth-form active" novalidate>
+                <div class="auth-input-group">
+                    <label for="loginEmail">Correo electrónico *</label>
+                    <input type="email" id="loginEmail" placeholder="ejemplo@artemis.com" required>
+                    <small class="field-error" id="loginEmailError"></small>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="loginPassword">Contraseña *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder="Mín. 8 caracteres, mayúscula y número" required>
+                        <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('loginPassword', this)"></i>
+                    </div>
+                    <ul class="password-rules" id="loginPasswordRules">
+                        <li data-rule="length"><i class="fa-regular fa-circle"></i> Mínimo 8 caracteres</li>
+                        <li data-rule="upper"><i class="fa-regular fa-circle"></i> Al menos 1 letra mayúscula</li>
+                        <li data-rule="lower"><i class="fa-regular fa-circle"></i> Al menos 1 letra minúscula</li>
+                        <li data-rule="number"><i class="fa-regular fa-circle"></i> Al menos 1 número</li>
+                    </ul>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberSession"> Recordarme
+                    </label>
+                    <a href="#" class="forgot-pass-link" id="forgotPassLink">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <div class="captcha-badge">
+                    <div class="captcha-check"><i class="fa-solid fa-check"></i></div>
+                    <span>Verificación de seguridad activa</span>
+                    <div class="captcha-brand"><i class="fa-solid fa-shield-halved"></i> ARTEMIS Guard</div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-gold btn-block">INICIAR SESIÓN Y CONTINUAR</button>
+
+                <div class="auth-divider"><span>O CONTINÚA CON</span></div>
+
+                <div class="social-login-group">
+                    <button type="button" class="btn-social btn-google" onclick="openGoogleLinkModal('auth')">
+                        <i class="fa-brands fa-google"></i> CONTINUAR CON GOOGLE
+                    </button>
+                </div>
+            </form>
+
+            <!-- REGISTRO -->
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="auth-input-group">
+                    <label for="regName">Nombre completo *</label>
+                    <input type="text" id="regName" placeholder="Tu nombre completo" required>
+                    <small class="field-error" id="regNameError"></small>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="regEmail">Correo electrónico *</label>
+                    <input type="email" id="regEmail" placeholder="ejemplo@artemis.com" required>
+                    <small class="field-error" id="regEmailError"></small>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="regPassword">Contraseña *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPassword" placeholder="Crea una contraseña segura" required>
+                        <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('regPassword', this)"></i>
+                    </div>
+                    <ul class="password-rules" id="regPasswordRules">
+                        <li data-rule="length"><i class="fa-regular fa-circle"></i> Mínimo 8 caracteres</li>
+                        <li data-rule="upper"><i class="fa-regular fa-circle"></i> Al menos 1 letra mayúscula</li>
+                        <li data-rule="lower"><i class="fa-regular fa-circle"></i> Al menos 1 letra minúscula</li>
+                        <li data-rule="number"><i class="fa-regular fa-circle"></i> Al menos 1 número</li>
+                    </ul>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="regConfirmPassword">Confirmar contraseña *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regConfirmPassword" placeholder="Repite tu contraseña" required>
+                        <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('regConfirmPassword', this)"></i>
+                    </div>
+                    <small class="field-error" id="regConfirmError"></small>
+                </div>
+
+                <button type="submit" class="btn-primary btn-gold btn-block">CREAR MI CUENTA</button>
+            </form>
+        </section>
+
+        <!-- PANEL DE CONTROL MI CUENTA -->
+        <section class="account-section">
+            <div class="section-header">
+                <span>PANEL DE CONTROL</span>
+                <h2>Mi Cuenta</h2>
+            </div>
+
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar glass-card">
+                    <div class="user-profile-summary">
+                        <div class="avatar-ring">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h4 id="sidebarUserName">Ana López</h4>
+                        <p class="sidebar-email" id="sidebarUserEmail">ana.lopez@email.com</p>
+                        <span class="membership-badge">Cliente VIP</span>
+                        <span class="google-pill" id="sidebarGoogleBadge" style="display: none;">
+                            <i class="fa-brands fa-google"></i> Google vinculado
+                        </span>
+                    </div>
+
+                    <nav class="dashboard-nav" aria-label="Secciones de la cuenta">
+                        <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-device')">
+                            <i class="fa-solid fa-shield-halved"></i> Mi Dispositivo
+                        </button>
+                        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-sos')">
+                            <i class="fa-solid fa-users"></i> Contactos SOS
+                        </button>
+                        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-orders')">
+                            <i class="fa-solid fa-box"></i> Mis Pedidos
+                        </button>
+                        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-settings')">
+                            <i class="fa-solid fa-gear"></i> Ajustes de Perfil
+                        </button>
+                        <button type="button" class="tab-btn logout-btn" onclick="handleLogout()">
+                            <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                        </button>
+                    </nav>
+                </aside>
+
+                <div class="dashboard-content">
+                    <!-- 1. MI DISPOSITIVO (sin botones de sonido ni sincronizar) -->
+                    <article id="tab-device" class="tab-pane active glass-card">
+                        <div class="pane-header">
+                            <h3>ARTEMIS Classic Gold</h3>
+                            <span class="badge-status online"><i class="fa-solid fa-circle"></i> Activo (LTE)</span>
+                        </div>
+                        <hr class="card-divider">
+
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Nivel de Batería</span>
+                                    <i class="fa-solid fa-battery-three-quarters text-gold"></i>
+                                </div>
+                                <div class="battery-bar-container">
+                                    <div class="battery-fill" style="width: 85%;"></div>
+                                </div>
+                                <small>85% • Autonomía estimada de 11 días</small>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Conexión y Geolocalización</span>
+                                    <i class="fa-solid fa-location-crosshairs text-gold"></i>
+                                </div>
+                                <p class="metric-value">GPS + LTE <small>Operativo</small></p>
+                                <small>Triple toque SOS habilitado</small>
+                            </div>
+                        </div>
+
+                        <p class="device-note">
+                            <i class="fa-solid fa-circle-info text-gold"></i>
+                            Este dije cuenta con alerta silenciosa y discreta de 3 toques para proteger tu privacidad en cualquier situación.
+                        </p>
+                    </article>
+
+                    <!-- 2. CONTACTOS SOS -->
+                    <article id="tab-sos" class="tab-pane glass-card">
+                        <div class="pane-header">
+                            <h3>Contactos de Emergencia SOS</h3>
+                        </div>
+                        <p class="section-desc">Estas personas recibirán una alerta y tu ubicación en tiempo real al activar tu dije con 3 toques seguidos.</p>
+
+                        <form id="addContactForm" class="contact-form">
+                            <div class="input-group">
+                                <input type="text" id="contactName" placeholder="Nombre completo" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="contactPhone" placeholder="Teléfono (10 dígitos)" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="input-group">
+                                <select id="contactRelation" required>
+                                    <option value="" disabled selected>Relación</option>
+                                    <option value="Mamá/Papá">Mamá / Papá</option>
+                                    <option value="Pareja">Pareja</option>
+                                    <option value="Hermano/a">Hermano / a</option>
+                                    <option value="Amigo/a">Amigo / a</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary btn-gold">+ Agregar</button>
+                        </form>
+
+                        <div class="contacts-list" id="contactsList">
+                            <div class="contact-item">
+                                <div class="contact-info">
+                                    <strong>María García</strong>
+                                    <span><i class="fa-solid fa-phone"></i> +52 464 123 4567 • <em>Mamá</em></span>
+                                </div>
+                                <button type="button" class="delete-btn" title="Eliminar contacto" onclick="deleteContact(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. MIS PEDIDOS MEJORADO -->
+                    <article id="tab-orders" class="tab-pane glass-card">
+                        <div class="pane-header orders-header">
+                            <div>
+                                <h3>Historial de Pedidos</h3>
+                                <p class="section-desc">Revisa el estado de envío y los detalles de personalización de tus piezas ARTEMIS.</p>
+                            </div>
+                            <div class="orders-filter">
+                                <select id="orderStatusFilter" class="styled-select" onchange="filterOrders()">
+                                    <option value="all">Todos los pedidos</option>
+                                    <option value="Entregado">Entregados</option>
+                                    <option value="Enviado">Enviados</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr class="card-divider">
+
+                        <div class="orders-list" id="ordersList">
+                            <div class="order-card" data-status="Entregado">
+                                <div class="order-info-header">
+                                    <div>
+                                        <span class="order-code">#ART-9042</span>
+                                        <p class="order-date">18 de Noviembre, 2026</p>
+                                    </div>
+                                    <span class="order-status-badge delivered"><i class="fa-solid fa-check-circle"></i> Entregado</span>
+                                </div>
+                                <div class="order-body">
+                                    <p class="order-item-title">Dije Corazón ARTEMIS</p>
+                                    <div class="order-specs">
+                                        <span><i class="fa-solid fa-font"></i> Inicial: <strong>M</strong></span>
+                                        <span><i class="fa-solid fa-palette"></i> Grabado: <strong>Dorado</strong></span>
+                                        <span><i class="fa-solid fa-gem"></i> Modo: <strong>Cadena Collar</strong></span>
+                                    </div>
+                                </div>
+                                <div class="order-footer">
+                                    <span class="order-shipping"><i class="fa-solid fa-truck"></i> Envío asegurado incluido</span>
+                                    <strong class="order-total">$2,849 MXN</strong>
+                                </div>
+                            </div>
+
+                            <div class="order-card" data-status="Enviado">
+                                <div class="order-info-header">
+                                    <div>
+                                        <span class="order-code">#ART-8921</span>
+                                        <p class="order-date">12 de Octubre, 2026</p>
+                                    </div>
+                                    <span class="order-status-badge shipped"><i class="fa-solid fa-box-open"></i> Enviado</span>
+                                </div>
+                                <div class="order-body">
+                                    <p class="order-item-title">Dije Redondo ARTEMIS</p>
+                                    <div class="order-specs">
+                                        <span><i class="fa-solid fa-font"></i> Inicial: <strong>A</strong></span>
+                                        <span><i class="fa-solid fa-palette"></i> Grabado: <strong>Plata</strong></span>
+                                        <span><i class="fa-solid fa-gem"></i> Modo: <strong>Solo Dije</strong></span>
+                                    </div>
+                                </div>
+                                <div class="order-footer">
+                                    <span class="order-shipping"><i class="fa-solid fa-location-dot"></i> En tránsito a Salamanca, Gto.</span>
+                                    <strong class="order-total">$2,615 MXN</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. AJUSTES DE PERFIL MEJORADO -->
+                    <article id="tab-settings" class="tab-pane glass-card">
+                        <div class="pane-header">
+                            <h3>Ajustes de Perfil</h3>
+                        </div>
+                        <p class="section-desc">Actualiza tus datos personales, vincula tu cuenta de Google y administra la seguridad de tu acceso.</p>
+                        <hr class="card-divider">
+
+                        <div id="settingsFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+                        <form id="profileSettingsForm" class="settings-form" novalidate>
+                            <div class="form-grid">
+                                <div class="auth-input-group">
+                                    <label for="profileName">Nombre completo *</label>
+                                    <input type="text" id="profileName" value="Ana López" required>
+                                    <small class="field-error" id="profileNameError"></small>
+                                </div>
+
+                                <div class="auth-input-group">
+                                    <label for="profileEmail">Correo electrónico *</label>
+                                    <input type="email" id="profileEmail" value="ana.lopez@email.com" required>
+                                    <small class="field-error" id="profileEmailError"></small>
+                                </div>
+
+                                <div class="auth-input-group">
+                                    <label for="profilePhone">Teléfono (10 dígitos)</label>
+                                    <input type="tel" id="profilePhone" value="4641234567" pattern="[0-9]{10}">
+                                    <small class="field-error" id="profilePhoneError"></small>
+                                </div>
+
+                                <div class="auth-input-group">
+                                    <label for="profileCity">Ciudad</label>
+                                    <input type="text" id="profileCity" value="Salamanca, Guanajuato">
+                                </div>
+                            </div>
+
+                            <!-- Vinculación con Google -->
+                            <div class="google-link-box">
+                                <div class="google-link-info">
+                                    <i class="fa-brands fa-google text-gold"></i>
+                                    <div>
+                                        <strong>Cuenta de Google</strong>
+                                        <p id="googleLinkStatusText">No vinculada actualmente</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-secondary" id="googleLinkBtn" onclick="handleGoogleLinkAction()">
+                                    Vincular Google
+                                </button>
+                            </div>
+
+                            <!-- Cambio de contraseña con condiciones -->
+                            <div class="password-change-box">
+                                <h4>Cambiar contraseña <small>(opcional)</small></h4>
+                                <div class="form-grid">
+                                    <div class="auth-input-group">
+                                        <label for="newPassword">Nueva contraseña</label>
+                                        <div class="password-wrapper">
+                                            <input type="password" id="newPassword" placeholder="Dejar vacío si no deseas cambiarla">
+                                            <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('newPassword', this)"></i>
+                                        </div>
+                                    </div>
+                                    <div class="auth-input-group">
+                                        <label for="confirmNewPassword">Confirmar nueva contraseña</label>
+                                        <div class="password-wrapper">
+                                            <input type="password" id="confirmNewPassword" placeholder="Repite la nueva contraseña">
+                                            <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('confirmNewPassword', this)"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ul class="password-rules" id="newPasswordRules">
+                                    <li data-rule="length"><i class="fa-regular fa-circle"></i> Mínimo 8 caracteres</li>
+                                    <li data-rule="upper"><i class="fa-regular fa-circle"></i> Al menos 1 letra mayúscula</li>
+                                    <li data-rule="lower"><i class="fa-regular fa-circle"></i> Al menos 1 letra minúscula</li>
+                                    <li data-rule="number"><i class="fa-regular fa-circle"></i> Al menos 1 número</li>
+                                </ul>
+                                <small class="field-error" id="newPasswordError"></small>
+                            </div>
+
+                            <button type="submit" class="btn-primary btn-gold" style="margin-top: 18px;">Guardar Cambios</button>
+                        </form>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA VINCULAR / INICIAR CON GOOGLE -->
+    <div class="confirm-modal" id="googleLinkModal" role="dialog" aria-modal="true" aria-labelledby="googleModalTitle">
+        <article class="glass-card confirm-content google-modal-card">
+            <i class="fa-brands fa-google confirm-icon text-gold"></i>
+            <h3 id="googleModalTitle">Conectar cuenta de Google</h3>
+            <p class="section-desc">Ingresa el correo de Google que deseas vincular o usar para acceder a tu cuenta ARTEMIS.</p>
+            <div class="auth-input-group" style="margin-bottom: 16px;">
+                <input type="email" id="googleAccountInput" placeholder="tu.correo@gmail.com">
+                <small class="field-error" id="googleAccountError"></small>
+            </div>
+            <div class="modal-actions-row">
+                <button type="button" class="btn-secondary" onclick="closeGoogleLinkModal()">Cancelar</button>
+                <button type="button" class="btn-primary btn-gold" onclick="confirmGoogleAccount()">Confirmar</button>
+            </div>
+        </article>
     </div>
 
-    <!-- FORMULARIO: INICIO DE SESIÓN -->
-    <form id="loginForm" class="auth-form active" onsubmit="event.preventDefault(); handleSuccessfulLogin();">
-        <div class="auth-input-group">
-            <label for="loginEmail">Correo electrónico *</label>
-            <input type="email" id="loginEmail" placeholder="ejemplo@artemis.com" required>
-        </div>
-
-        <div class="auth-input-group">
-            <label for="loginPassword">Contraseña *</label>
-            <div class="password-wrapper">
-                <input type="password" id="loginPassword" placeholder="••••••••" required>
-                <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('loginPassword', this)"></i>
-            </div>
-        </div>
-
-        <div class="auth-options">
-            <label class="checkbox-label">
-                <input type="checkbox"> Recordarme
-            </label>
-            <a href="#" class="forgot-pass-link">¿Olvidaste tu contraseña?</a>
-        </div>
-
-        <!-- CAPTCHA Simulado / Seguridad -->
-        <div class="captcha-badge">
-            <div class="captcha-check"><i class="fa-solid fa-check"></i></div>
-            <span>¡Operación exitosa!</span>
-            <div class="captcha-brand"><i class="fa-solid fa-cloud"></i> Cloudflare</div>
-        </div>
-
-        <button type="submit" class="btn-primary btn-gold btn-block">INICIAR SESIÓN Y CONTINUAR</button>
-
-        <div class="auth-divider"><span>O CONTINÚA CON</span></div>
-
-        <!-- Botones de Iniciar Sesión Social -->
-        <div class="social-login-group">
-            <button type="button" class="btn-social btn-facebook">
-                <i class="fa-brands fa-facebook-f"></i> INICIAR SESIÓN CON FACEBOOK
-            </button>
-            <button type="button" class="btn-social btn-google">
-                <i class="fa-brands fa-google"></i> INICIAR SESIÓN CON GOOGLE
-            </button>
-        </div>
-    </form>
-
-    <!-- FORMULARIO: CREAR CUENTA -->
-    <form id="registerForm" class="auth-form" onsubmit="event.preventDefault(); handleSuccessfulRegister();">
-        <div class="auth-input-group">
-            <label for="regName">Nombre completo *</label>
-            <input type="text" id="regName" placeholder="Tu nombre" required>
-        </div>
-
-        <div class="auth-input-group">
-            <label for="regEmail">Correo electrónico *</label>
-            <input type="email" id="regEmail" placeholder="ejemplo@artemis.com" required>
-        </div>
-
-        <div class="auth-input-group">
-            <label for="regPassword">Contraseña *</label>
-            <div class="password-wrapper">
-                <input type="password" id="regPassword" placeholder="••••••••" required>
-                <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePasswordVisibility('regPassword', this)"></i>
-            </div>
-        </div>
-
-        <button type="submit" class="btn-primary btn-gold btn-block">CREAR MI CUENTA</button>
-    </form>
-</div>
-
-    <!-- DASHBOARD MI CUENTA -->
-    <section class="account-section">
-        <div class="section-header">
-            <span>PANEL DE CONTROL</span>
-            <h2>Mi Cuenta</h2>
-        </div>
-
-        <div class="dashboard-layout">
-            <!-- Menú Lateral Interactivo (Tabs) -->
-            <aside class="dashboard-sidebar glass-card">
-                <div class="user-profile-summary">
-                    <div class="avatar-ring">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <h4>Usuario Artemis</h4>
-                    <span class="membership-badge">Cliente VIP</span>
-                </div>
-                <nav class="dashboard-nav">
-                    <button class="tab-btn active" onclick="switchTab(event, 'tab-device')">
-                        <i class="fa-solid fa-shield-halved"></i> Mi Dispositivo
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-sos')">
-                        <i class="fa-solid fa-users"></i> Contactos SOS
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-orders')">
-                        <i class="fa-solid fa-box"></i> Mis Pedidos
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-settings')">
-                        <i class="fa-solid fa-gear"></i> Ajustes de Perfil
-                    </button>
-                </nav>
-                <nav class="dashboard-nav">
-                    <button class="tab-btn active" onclick="switchTab(event, 'tab-device')">
-                        <i class="fa-solid fa-shield-halved"></i> Mi Dispositivo
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-sos')">
-                        <i class="fa-solid fa-users"></i> Contactos SOS
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-orders')">
-                        <i class="fa-solid fa-box"></i> Mis Pedidos
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(event, 'tab-settings')">
-                        <i class="fa-solid fa-gear"></i> Ajustes de Perfil
-                    </button>
-                    
-                    <!-- Botón de Cerrar Sesión -->
-                    <button class="tab-btn logout-btn" onclick="handleLogout()" style="color: #d9534f; margin-top: 20px;">
-                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
-                    </button>
-                </nav>
-            </aside>
-
-            <!-- Contenido de las Pestañas -->
-            <main class="dashboard-content">
-                <!-- Pestaña 1: Mi Dispositivo -->
-                <div id="tab-device" class="tab-pane active glass-card">
-                    <div class="pane-header">
-                        <h3>ARTEMIS Classic Gold</h3>
-                        <span class="badge-status online"><i class="fa-solid fa-circle"></i> Conectado (LTE)</span>
-                    </div>
-                    <hr class="card-divider">
-                    
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-header">
-                                <span>Nivel de Batería</span>
-                                <i class="fa-solid fa-battery-three-quarters text-gold"></i>
-                            </div>
-                            <div class="battery-bar-container">
-                                <div class="battery-fill" style="width: 85%;"></div>
-                            </div>
-                            <small>85% (Aprox. 4 días restantes)</small>
-                        </div>
-                        
-                        <div class="metric-card">
-                            <div class="metric-header">
-                                <span>Señal GPS / Red</span>
-                                <i class="fa-solid fa-signal text-gold"></i>
-                            </div>
-                            <p class="metric-value">Excelente <small>(4/4 Barras)</small></p>
-                        </div>
-                    </div>
-
-                    <div class="device-actions">
-                        <button class="btn-secondary" onclick="pingDevice()"><i class="fa-solid fa-bullhorn"></i> Probar Alerta de Sonido</button>
-                        <button class="btn-secondary"><i class="fa-solid fa-arrows-rotate"></i> Sincronizar Ahora</button>
-                    </div>
-                </div>
-
-                <!-- Pestaña 2: Contactos SOS -->
-                <div id="tab-sos" class="tab-pane glass-card">
-                    <div class="pane-header">
-                        <h3>Contactos de Emergencia SOS</h3>
-                    </div>
-                    <p class="section-desc">Estas personas recibirán un SMS de alerta y tu ubicación GPS en tiempo real al presionar tu dije 3 veces seguidas.</p>
-
-                    <form id="addContactForm" class="contact-form" onsubmit="handleAddContact(event)">
-                        <div class="input-group">
-                            <input type="text" id="contactName" placeholder="Nombre completo" required>
-                        </div>
-                        <div class="input-group">
-                            <input type="tel" id="contactPhone" placeholder="Teléfono (10 dígitos)" pattern="[0-9]{10}" required>
-                        </div>
-                        <div class="input-group">
-                            <select id="contactRelation" required>
-                                <option value="" disabled selected>Relación</option>
-                                <option value="Mamá/Papá">Mamá / Papá</option>
-                                <option value="Pareja">Pareja</option>
-                                <option value="Hermano/a">Hermano / a</option>
-                                <option value="Amigo/a">Amigo / a</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn-primary btn-gold">+ Agregar</button>
-                    </form>
-
-                    <div class="contacts-list" id="contactsList">
-                        <div class="contact-item">
-                            <div class="contact-info">
-                                <strong>María García</strong>
-                                <span><i class="fa-solid fa-phone"></i> +52 464 123 4567 • <em>Mamá</em></span>
-                            </div>
-                            <button class="delete-btn" onclick="this.closest('.contact-item').remove()"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pestaña 3: Mis Pedidos -->
-                <div id="tab-orders" class="tab-pane glass-card">
-                    <h3>Historial de Pedidos</h3>
-                    <div class="orders-list">
-                        <div class="order-card">
-                            <div class="order-info-header">
-                                <div>
-                                    <strong>Pedido #ART-8921</strong>
-                                    <p class="order-date">12 de Octubre, 2026</p>
-                                </div>
-                                <span class="order-status-tag">Enviado</span>
-                            </div>
-                            <hr class="card-divider">
-                            <div class="order-details">
-                                <p>1x Dije Artemis Classic Gold</p>
-                                <strong>$3,499.00 MXN</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pestaña 4: Ajustes -->
-                <div id="tab-settings" class="tab-pane glass-card">
-                    <h3>Ajustes de Perfil</h3>
-                    <form class="settings-form" onsubmit="event.preventDefault(); alert('Ajustes guardados correctamente.');">
-                        <div class="form-grid">
-                            <div class="input-group">
-                                <label>Nombre Completo</label>
-                                <input type="text" value="Ana López">
-                            </div>
-                            <div class="input-group">
-                                <label>Correo Electrónico</label>
-                                <input type="email" value="ana.lopez@email.com">
-                            </div>
-                        </div>
-                        <button type="submit" class="btn-primary btn-gold" style="margin-top: 20px;">Guardar Cambios</button>
-                    </form>
-                </div>
-            </main>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -300,6 +425,7 @@
                     <li><a href="disenos.html">Diseños</a></li>
                     <li><a href="nosotras.html">Sobre Nosotras</a></li>
                     <li><a href="cuenta.html">Mi cuenta</a></li>
+                    <li><a href="codigo-etica.html">Código de Ética</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -313,27 +439,6 @@
         </div>
     </footer>
 
-    <!-- CARRITO LATERAL -->
-    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
-    <aside class="cart-drawer" id="cartDrawer">
-        <div class="cart-header">
-            <h3>Tu Carrito (<span id="cartCountHeader">0</span>)</h3>
-            <button class="close-cart-btn" onclick="toggleCart()">&times;</button>
-        </div>
-        <div class="cart-body" id="cartItemsContainer">
-            <p class="empty-cart-msg">Tu carrito está vacío.</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total-row">
-                <span>Total:</span>
-                <strong id="cartTotalAmount">$0 MXN</strong>
-            </div>
-            <a href="checkout.html" class="btn-primary checkout-btn">Proceder al Pago</a>
-        </div>
-    </aside>
-
-   
-
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

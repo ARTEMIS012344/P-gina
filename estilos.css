@@ -2361,3 +2361,229 @@ body.dark-theme {
         padding: 24px 18px;
     }
 }
+
+/* ==================================================
+   CUENTA: VALIDACIONES, PEDIDOS Y AJUSTES
+   ================================================== */
+   .sidebar-email {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    word-break: break-word;
+}
+
+.google-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    background: rgba(212, 183, 122, 0.12);
+    border: 1px solid rgba(212, 183, 122, 0.35);
+    color: var(--gold);
+}
+
+.field-error {
+    color: #ff6b6b;
+    font-size: 0.78rem;
+    min-height: 16px;
+}
+
+.form-feedback {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.form-feedback.show {
+    display: block;
+}
+
+.form-feedback.error {
+    background: rgba(255, 77, 77, 0.12);
+    border: 1px solid rgba(255, 77, 77, 0.45);
+    color: #ff8a8a;
+}
+
+.form-feedback.success {
+    background: rgba(76, 209, 55, 0.12);
+    border: 1px solid rgba(76, 209, 55, 0.45);
+    color: #7ee56c;
+}
+
+.password-rules {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.password-rules li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.password-rules li.valid {
+    color: #4cd137;
+}
+
+.device-note {
+    margin-top: 18px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.orders-header {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.orders-filter {
+    min-width: 190px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.order-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 183, 122, 0.2);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.order-info-header,
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.order-code {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+.order-date,
+.order-shipping {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.order-status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.order-status-badge.delivered {
+    background: rgba(76, 209, 55, 0.14);
+    color: #4cd137;
+}
+
+.order-status-badge.shipped {
+    background: rgba(212, 183, 122, 0.15);
+    color: var(--gold);
+}
+
+.order-body {
+    margin: 14px 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.order-item-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.order-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.order-specs strong {
+    color: var(--text-main);
+}
+
+.order-total {
+    font-size: 1.05rem;
+    color: var(--gold);
+}
+
+.google-link-box,
+.password-change-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(212, 183, 122, 0.18);
+}
+
+.google-link-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.google-link-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.google-link-info i {
+    font-size: 1.5rem;
+}
+
+.google-link-info p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.password-change-box h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--gold);
+}
+
+.modal-actions-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .password-rules {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-filter {
+        width: 100%;
+    }
+}

@@ -424,11 +424,318 @@ function togglePaymentUI(type) {
 
 // ==========================================
 // 4. FUNCIONES DE CUENTA Y PANELES
-// ==========================================
-function deleteContact(button) {
-    const item = button.closest('.contact-item');
-    if (item) item.remove();
+// CUENTA: VALIDACIÓN DE CORREO, CONTRASEÑA, GOOGLE,
+// PEDIDOS Y AJUSTES DE PERFIL
+// ==================================================
+const accountState = {
+    googleEmail: localStorage.getItem('artemis_google_email') || '',
+    googleMode: 'auth'
+};
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 }
+
+function checkPasswordConditions(password) {
+    return {
+        length: password.length >= 8,
+        upper: /[A-Z]/.test(password),
+        lower: /[a-z]/.test(password),
+        number: /[0-9]/.test(password)
+    };
+}
+
+function isStrongPassword(password) {
+    const c = checkPasswordConditions(password);
+    return c.length && c.upper && c.lower && c.number;
+}
+
+function updatePasswordChecklist(password, listId) {
+    const list = document.getElementById(listId);
+    if (!list) return;
+
+    const rules = checkPasswordConditions(password);
+    list.querySelectorAll('li[data-rule]').forEach((item) => {
+        const key = item.getAttribute('data-rule');
+        const passed = Boolean(rules[key]);
+        item.classList.toggle('valid', passed);
+        const icon = item.querySelector('i');
+        if (icon) {
+            icon.className = passed ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+        }
+    });
+}
+
+function setFieldError(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message || '';
+}
+
+function showBannerFeedback(id, message, type = 'error') {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.textContent = message;
+    box.className = `form-feedback show ${type}`;
+}
+
+function clearBannerFeedback(id) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.textContent = '';
+    box.className = 'form-feedback';
+}
+
+function enterAccountDashboard(displayName, displayEmail) {
+    const authBox = document.querySelector('.auth-container');
+    const accountSec = document.querySelector('.account-section');
+    if (authBox) authBox.style.display = 'none';
+    if (accountSec) accountSec.style.display = 'block';
+
+    if (displayName) {
+        const sidebarName = document.getElementById('sidebarUserName');
+        const profileNameInput = document.getElementById('profileName');
+        if (sidebarName) sidebarName.textContent = displayName;
+        if (profileNameInput) profileNameInput.value = displayName;
+    }
+
+    if (displayEmail) {
+        const sidebarEmail = document.getElementById('sidebarUserEmail');
+        const profileEmailInput = document.getElementById('profileEmail');
+        if (sidebarEmail) sidebarEmail.textContent = displayEmail;
+        if (profileEmailInput) profileEmailInput.value = displayEmail;
+    }
+
+    syncGoogleUI();
+}
+
+function syncGoogleUI() {
+    const badge = document.getElementById('sidebarGoogleBadge');
+    const statusText = document.getElementById('googleLinkStatusText');
+    const actionBtn = document.getElementById('googleLinkBtn');
+
+    if (accountState.googleEmail) {
+        if (badge) {
+            badge.style.display = 'inline-flex';
+            badge.innerHTML = `<i class="fa-brands fa-google"></i> ${accountState.googleEmail}`;
+        }
+        if (statusText) {
+            statusText.textContent = `Vinculada a ${accountState.googleEmail}`;
+        }
+        if (actionBtn) {
+            actionBtn.textContent = 'Desvincular Google';
+        }
+    } else {
+        if (badge) badge.style.display = 'none';
+        if (statusText) statusText.textContent = 'No vinculada actualmente';
+        if (actionBtn) actionBtn.textContent = 'Vincular Google';
+    }
+}
+
+function openGoogleLinkModal(mode = 'settings') {
+    accountState.googleMode = mode;
+    const modal = document.getElementById('googleLinkModal');
+    const input = document.getElementById('googleAccountInput');
+    setFieldError('googleAccountError', '');
+    if (input) {
+        input.value = accountState.googleEmail || '';
+        input.focus();
+    }
+    if (modal) modal.classList.add('active');
+}
+
+function closeGoogleLinkModal() {
+    const modal = document.getElementById('googleLinkModal');
+    if (modal) modal.classList.remove('active');
+}
+
+function confirmGoogleAccount() {
+    const input = document.getElementById('googleAccountInput');
+    if (!input) return;
+
+    const email = input.value.trim();
+    if (!isValidEmail(email)) {
+        setFieldError('googleAccountError', 'Ingresa un correo de Google válido.');
+        return;
+    }
+
+    accountState.googleEmail = email;
+    localStorage.setItem('artemis_google_email', email);
+    syncGoogleUI();
+    closeGoogleLinkModal();
+
+    if (accountState.googleMode === 'auth') {
+        const derivedName = email.split('@')[0].replace(/[._]/g, ' ');
+        enterAccountDashboard(derivedName, email);
+    } else {
+        showBannerFeedback('settingsFeedback', `Cuenta de Google (${email}) vinculada correctamente.`, 'success');
+    }
+}
+
+function handleGoogleLinkAction() {
+    if (accountState.googleEmail) {
+        accountState.googleEmail = '';
+        localStorage.removeItem('artemis_google_email');
+        syncGoogleUI();
+        showBannerFeedback('settingsFeedback', 'Se desvinculó la cuenta de Google.', 'success');
+    } else {
+        openGoogleLinkModal('settings');
+    }
+}
+
+function filterOrders() {
+    const filterSelect = document.getElementById('orderStatusFilter');
+    const cards = document.querySelectorAll('#ordersList .order-card');
+    if (!filterSelect || !cards.length) return;
+
+    const selected = filterSelect.value;
+    cards.forEach((card) => {
+        const status = card.getAttribute('data-status');
+        card.style.display = (selected === 'all' || status === selected) ? 'block' : 'none';
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    syncGoogleUI();
+
+    const loginPass = document.getElementById('loginPassword');
+    if (loginPass) {
+        loginPass.addEventListener('input', () => updatePasswordChecklist(loginPass.value, 'loginPasswordRules'));
+    }
+
+    const regPass = document.getElementById('regPassword');
+    if (regPass) {
+        regPass.addEventListener('input', () => updatePasswordChecklist(regPass.value, 'regPasswordRules'));
+    }
+
+    const newPass = document.getElementById('newPassword');
+    if (newPass) {
+        newPass.addEventListener('input', () => updatePasswordChecklist(newPass.value, 'newPasswordRules'));
+    }
+
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearBannerFeedback('authFeedback');
+            setFieldError('loginEmailError', '');
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            let valid = true;
+
+            if (!isValidEmail(email)) {
+                setFieldError('loginEmailError', 'Ingresa un correo electrónico válido (ej. usuario@correo.com).');
+                valid = false;
+            }
+
+            if (!isStrongPassword(password)) {
+                updatePasswordChecklist(password, 'loginPasswordRules');
+                showBannerFeedback('authFeedback', 'La contraseña debe cumplir con todas las condiciones indicadas.');
+                valid = false;
+            }
+
+            if (valid) {
+                const nameFromEmail = email.split('@')[0].replace(/[._]/g, ' ');
+                enterAccountDashboard(nameFromEmail, email);
+            }
+        });
+    }
+
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearBannerFeedback('authFeedback');
+            setFieldError('regNameError', '');
+            setFieldError('regEmailError', '');
+            setFieldError('regConfirmError', '');
+
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+            let valid = true;
+
+            if (name.length < 3) {
+                setFieldError('regNameError', 'Escribe tu nombre completo (mínimo 3 caracteres).');
+                valid = false;
+            }
+
+            if (!isValidEmail(email)) {
+                setFieldError('regEmailError', 'Ingresa un correo electrónico válido.');
+                valid = false;
+            }
+
+            if (!isStrongPassword(password)) {
+                updatePasswordChecklist(password, 'regPasswordRules');
+                showBannerFeedback('authFeedback', 'La contraseña no cumple con los requisitos de seguridad.');
+                valid = false;
+            }
+
+            if (password !== confirm) {
+                setFieldError('regConfirmError', 'Las contraseñas no coinciden.');
+                valid = false;
+            }
+
+            if (valid) {
+                enterAccountDashboard(name, email);
+            }
+        });
+    }
+
+    const settingsForm = document.getElementById('profileSettingsForm');
+    if (settingsForm) {
+        settingsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearBannerFeedback('settingsFeedback');
+            setFieldError('profileNameError', '');
+            setFieldError('profileEmailError', '');
+            setFieldError('profilePhoneError', '');
+            setFieldError('newPasswordError', '');
+
+            const name = document.getElementById('profileName').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+            const phone = document.getElementById('profilePhone').value.trim();
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmNewPassword').value;
+            let valid = true;
+
+            if (name.length < 3) {
+                setFieldError('profileNameError', 'El nombre debe tener al menos 3 caracteres.');
+                valid = false;
+            }
+
+            if (!isValidEmail(email)) {
+                setFieldError('profileEmailError', 'Ingresa un correo electrónico válido.');
+                valid = false;
+            }
+
+            if (phone && !/^[0-9]{10}$/.test(phone)) {
+                setFieldError('profilePhoneError', 'El teléfono debe contener exactamente 10 dígitos.');
+                valid = false;
+            }
+
+            if (newPwd) {
+                if (!isStrongPassword(newPwd)) {
+                    setFieldError('newPasswordError', 'La nueva contraseña debe tener 8+ caracteres, mayúscula, minúscula y número.');
+                    valid = false;
+                } else if (newPwd !== confirmPwd) {
+                    setFieldError('newPasswordError', 'La confirmación de la contraseña no coincide.');
+                    valid = false;
+                }
+            }
+
+            if (valid) {
+                document.getElementById('sidebarUserName').textContent = name;
+                document.getElementById('sidebarUserEmail').textContent = email;
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmNewPassword').value = '';
+                updatePasswordChecklist('', 'newPasswordRules');
+                showBannerFeedback('settingsFeedback', 'Cambios de perfil guardados correctamente.', 'success');
+            }
+        });
+    }
+});
 
 function switchTab(event, tabId) {
     const buttons = document.querySelectorAll('.tab-btn');
@@ -437,58 +744,27 @@ function switchTab(event, tabId) {
     buttons.forEach((btn) => btn.classList.remove('active'));
     panes.forEach((pane) => pane.classList.remove('active'));
 
-    event.currentTarget.classList.add('active');
+    if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+    }
+
     const targetPane = document.getElementById(tabId);
-    if (targetPane) targetPane.classList.add('active');
-}
-
-function pingDevice() {
-    const statusEl = document.getElementById('devicePingStatus');
-    if (statusEl) {
-        statusEl.textContent = 'Señal enviada al dije ARTEMIS. Confirmación sonora activa.';
+    if (targetPane) {
+        targetPane.classList.add('active');
     }
-}
-
-function switchAuthTab(event, formId) {
-    const tabs = document.querySelectorAll('.auth-tab-btn');
-    const forms = document.querySelectorAll('.auth-form');
-
-    tabs.forEach((tab) => tab.classList.remove('active'));
-    forms.forEach((form) => form.classList.remove('active'));
-
-    event.currentTarget.classList.add('active');
-    const targetForm = document.getElementById(formId);
-    if (targetForm) targetForm.classList.add('active');
-}
-
-function togglePasswordVisibility(inputId, icon) {
-    const input = document.getElementById(inputId);
-    if (!input) return;
-
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.classList.replace('fa-eye-slash', 'fa-eye');
-    } else {
-        input.type = 'password';
-        icon.classList.replace('fa-eye', 'fa-eye-slash');
-    }
-}
-
-function handleSuccessfulLogin() {
-    document.querySelector('.auth-container').style.display = 'none';
-    document.querySelector('.account-section').style.display = 'block';
-}
-
-function handleSuccessfulRegister() {
-    document.querySelector('.auth-container').style.display = 'none';
-    document.querySelector('.account-section').style.display = 'block';
 }
 
 function handleLogout() {
-    document.querySelector('.account-section').style.display = 'none';
-    document.querySelector('.auth-container').style.display = 'block';
-    document.getElementById('loginForm').reset();
-    document.getElementById('registerForm').reset();
+    const accountSec = document.querySelector('.account-section');
+    const authBox = document.querySelector('.auth-container');
+
+    if (accountSec) accountSec.style.display = 'none';
+    if (authBox) authBox.style.display = 'block';
+
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    if (loginForm) loginForm.reset();
+    if (registerForm) registerForm.reset();
 }
 
 // Menú hamburguesa para celular
@@ -516,3 +792,92 @@ if (menuToggle && navLinks) {
         });
     });
 }
+
+// ==================================================
+// CARRITO DE COMPRAS (DISEÑOS / PERSONALIZACIÓN)
+// ==================================================
+let artemisCart = JSON.parse(localStorage.getItem('artemis_cart') || '[]');
+
+function saveCart() {
+    localStorage.setItem('artemis_cart', JSON.stringify(artemisCart));
+    renderCart();
+}
+
+function openCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    if (sidebar) sidebar.classList.add('active');
+    if (overlay) overlay.classList.add('active');
+}
+
+function closeCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    if (sidebar) sidebar.classList.remove('active');
+    if (overlay) overlay.classList.remove('active');
+}
+
+function addToCart(product) {
+    artemisCart.push(product);
+    saveCart();
+    openCart();
+}
+
+function removeFromCart(index) {
+    artemisCart.splice(index, 1);
+    saveCart();
+}
+
+function renderCart() {
+    const itemsContainer = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const countEl = document.getElementById('cartCount');
+
+    if (countEl) {
+        countEl.textContent = artemisCart.length;
+    }
+
+    if (!itemsContainer) return;
+
+    if (artemisCart.length === 0) {
+        itemsContainer.innerHTML = '<p class="empty-cart-msg">Tu carrito está vacío.</p>';
+        if (totalEl) totalEl.textContent = '$0 MXN';
+        return;
+    }
+
+    let total = 0;
+    itemsContainer.innerHTML = artemisCart.map((item, idx) => {
+        const price = Number(item.price) || 0;
+        total += price;
+        return `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <strong>${item.name || 'Dije ARTEMIS'}</strong>
+                    <small>${item.details || ''}</small>
+                    <span class="cart-item-price">$${price.toLocaleString('es-MX')} MXN</span>
+                </div>
+                <button type="button" class="delete-btn" onclick="removeFromCart(${idx})" aria-label="Quitar producto">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+        `;
+    }).join('');
+
+    if (totalEl) {
+        totalEl.textContent = `$${total.toLocaleString('es-MX')} MXN`;
+    }
+}
+
+function goToCheckout() {
+    if (artemisCart.length === 0) return;
+    window.location.href = 'checkout.html';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderCart();
+
+    const cartBtn = document.getElementById('cartBtn');
+    if (cartBtn) {
+        cartBtn.addEventListener('click', openCart);
+    }
+});
